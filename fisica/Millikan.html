@@ -55,6 +55,8 @@ summary:focus-visible{outline:2px solid var(--field);outline-offset:3px}
 .box{fill:var(--bg);stroke:var(--plate);stroke-width:2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
 </head>
 <body>
 <main>
@@ -116,20 +118,20 @@ summary:focus-visible{outline:2px solid var(--field);outline-offset:3px}
 <h2>Procedura e fisica</h2>
 <h3>Fase A: caduta libera (campo spento)</h3>
 <p>La goccia cade sotto l’azione del peso, frenata dall’aria. Raggiunge presto la <strong>velocità limite</strong> v<sub>1</sub>, quando il peso è uguale all’attrito viscoso (legge di Stokes):</p>
-<div class="formula g">F<sub>attrito</sub> = 6π · η · r · v<sub>1</sub></div>
+<div class="formula g">$$F_{\text{attrito}} = 6\pi\,\eta\,r\,v_1$$</div>
 <p>Dall’uguaglianza con il peso si ricava il <strong>raggio</strong> della goccia, troppo piccolo (circa 1 μm) per essere misurato direttamente:</p>
-<div class="formula g">r = √( 9 · η · v<sub>1</sub> / (2 · ρ · g) )</div>
+<div class="formula g">$$r = \sqrt{\frac{9\,\eta\,v_1}{2\,\rho\,g}}$$</div>
 <p>Qui η è la viscosità dell’aria e ρ la densità dell’olio.</p>
 
 <h3>Fase B: campo elettrico acceso</h3>
 <p>Si applica una tensione <em>V</em> tra le piastre, con campo E = V/d. Se la goccia è carica, sente la forza qE. Regolando <em>V</em> si può sospenderla ferma (qE = mg) oppure farla salire con velocità limite v<sub>2</sub>. Nel caso della goccia sospesa:</p>
-<div class="formula">q = m · g / E = m · g · d / V</div>
-<p>La massa si ottiene dal raggio: m = (4/3) · π · r<sup>3</sup> · ρ.</p>
+<div class="formula">$$q = \frac{m\,g}{E} = \frac{m\,g\,d}{V}$$</div>
+<p>La massa si ottiene dal raggio: $m = \frac{4}{3}\pi r^{3}\rho$.</p>
 
 <h2>I risultati</h2>
 <p>Millikan misurò la carica di moltissime gocce e notò che erano sempre <strong>multipli interi di uno stesso valore</strong>:</p>
-<div class="formula key">q = n · e &nbsp;(n = 1, 2, 3, …)</div>
-<div class="formula key">e ≈ 1,6 × 10<sup>−19</sup> C</div>
+<div class="formula key">$$q = n\,e \qquad (n = 1, 2, 3, \dots)$$</div>
+<div class="formula key">$$e \approx 1{,}6 \times 10^{-19}\ \text{C}$$</div>
 <p>Il valore accettato oggi è e = 1,602 176 634 × 10<sup>−19</sup> C. È esatto perché dal 2019 definisce il coulomb nel Sistema Internazionale.</p>
 
 <h2>Perché è importante</h2>
