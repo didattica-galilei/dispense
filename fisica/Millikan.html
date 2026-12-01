@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L’esperimento di Millikan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#d9d6cc;
+  --field:#1d6a8a; --gravity:#b3412f; --oil:#c88a12; --plate:#3a4656;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141a22; --surface:#1c2430; --ink:#e8e6df; --muted:#9aa5b4; --line:#33404f;
+    --field:#5fb4d6; --gravity:#e8806b; --oil:#e5ad3a; --plate:#a9b6c6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141a22; --surface:#1c2430; --ink:#e8e6df; --muted:#9aa5b4; --line:#33404f;
+  --field:#5fb4d6; --gravity:#e8806b; --oil:#e5ad3a; --plate:#a9b6c6; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.65}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.1;font-weight:600;margin:0 0 .5rem;letter-spacing:-.01em}
+.lead{color:var(--muted);font-style:italic;margin:0 0 1.75rem}
+h2{font-size:1.5rem;font-weight:600;margin:2.5rem 0 .5rem;line-height:1.25}
+h3{font-size:1.15rem;font-weight:600;margin:1.5rem 0 .25rem;color:var(--field)}
+p{margin:.6rem 0;max-width:40rem}
+ul{padding-left:1.25rem;max-width:40rem}
+li{margin:.4rem 0}
+figure{margin:1.5rem 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75rem}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.95rem;color:var(--muted);padding:.5rem .25rem 0}
+.formula{background:var(--surface);border-left:4px solid var(--field);padding:.6rem 1rem;margin:.9rem 0;overflow-x:auto;white-space:nowrap;border-radius:0 4px 4px 0}
+.formula.g{border-left-color:var(--gravity)}
+.key{font-size:1.35rem;font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;margin:1rem 0}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible{outline:2px solid var(--field);outline-offset:3px}
+.note{border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;background:var(--surface);margin:1rem 0}
+/* svg */
+.pl{stroke:var(--plate);stroke-width:5;stroke-linecap:round}
+.wire{stroke:var(--plate);stroke-width:2;fill:none}
+.t{fill:var(--ink);font:14px "Newsreader",Georgia,serif}
+.tm{fill:var(--muted);font:13px "Newsreader",Georgia,serif}
+.up{stroke:var(--field);fill:var(--field);stroke-width:3}
+.dn{stroke:var(--gravity);fill:var(--gravity);stroke-width:3}
+.box{fill:var(--bg);stroke:var(--plate);stroke-width:2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>L’esperimento di Millikan</h1>
+<p class="lead">La goccia d’olio che ha misurato la carica dell’elettrone (1909–1913)</p>
+
+<figure>
+<svg viewBox="0 0 600 360" role="img" aria-labelledby="ft fd">
+  <title id="ft">Schema dell’apparato di Millikan</title>
+  <desc id="fd">Due piastre orizzontali collegate a una batteria, con una goccia d’olio tra loro. Sopra c’è il nebulizzatore, a sinistra la sorgente di raggi X e il microscopio.</desc>
+  <!-- nebulizzatore -->
+  <rect class="box" x="270" y="14" width="60" height="26" rx="4"/>
+  <text class="t" x="340" y="32">nebulizzatore</text>
+  <g fill="var(--oil)"><circle cx="296" cy="52" r="2"/><circle cx="304" cy="62" r="2"/><circle cx="298" cy="72" r="2"/><circle cx="302" cy="82" r="2"/></g>
+  <!-- piastre -->
+  <line class="pl" x1="160" y1="96" x2="283" y2="96"/><line class="pl" x1="317" y1="96" x2="440" y2="96"/>
+  <line class="pl" x1="160" y1="260" x2="440" y2="260"/>
+  <text class="tm" x="168" y="84">piastra positiva</text>
+  <text class="tm" x="168" y="284">piastra negativa</text>
+  <text class="tm" x="322" y="90">foro</text>
+  <!-- batteria -->
+  <path class="wire" d="M440 96 H520 V158 M520 176 V260 H440"/>
+  <line x1="505" y1="158" x2="535" y2="158" stroke="var(--plate)" stroke-width="4"/>
+  <line x1="510" y1="170" x2="530" y2="170" stroke="var(--plate)" stroke-width="4"/>
+  <text class="t" x="545" y="170">V</text>
+  <!-- campo -->
+  <g stroke="var(--field)" stroke-width="1" opacity=".35"><line x1="200" y1="104" x2="200" y2="252"/><line x1="400" y1="104" x2="400" y2="252"/><line x1="250" y1="104" x2="250" y2="252"/><line x1="350" y1="104" x2="350" y2="252"/></g>
+  <!-- goccia e forze -->
+  <circle cx="300" cy="178" r="8" fill="var(--oil)"/>
+  <line class="up" x1="300" y1="166" x2="300" y2="122"/><polygon class="up" points="300,114 294,126 306,126"/>
+  <text class="t" x="310" y="134" fill="var(--field)" style="fill:var(--field)">qE</text>
+  <line class="dn" x1="300" y1="190" x2="300" y2="232"/><polygon class="dn" points="300,240 294,228 306,228"/>
+  <text class="t" x="310" y="228" style="fill:var(--gravity)">mg</text>
+  <!-- raggi X -->
+  <rect class="box" x="20" y="112" width="70" height="30" rx="4"/>
+  <text class="t" x="28" y="132">raggi X</text>
+  <line x1="90" y1="127" x2="285" y2="170" stroke="var(--plate)" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <!-- microscopio -->
+  <rect class="box" x="20" y="206" width="70" height="30" rx="4"/>
+  <text class="t" x="24" y="226">microscopio</text>
+  <line x1="90" y1="221" x2="289" y2="184" stroke="var(--plate)" stroke-width="1.5"/>
+  <text class="tm" x="300" y="318" text-anchor="middle">distanza tra le piastre: d   ·   campo elettrico: E = V/d</text>
+</svg>
+<figcaption>La goccia è sospesa quando la forza elettrica verso l’alto (qE) pareggia il peso verso il basso (mg).</figcaption>
+</figure>
+
+<h2>Obiettivo</h2>
+<p>Robert Millikan, con il suo studente Harvey Fletcher, voleva <strong>misurare la carica elettrica dell’elettrone</strong> e dimostrare che la carica è <strong>quantizzata</strong>: esiste solo in multipli interi di una carica elementare <em>e</em>.</p>
+
+<h2>L’apparato</h2>
+<ul>
+<li><strong>Due piastre metalliche orizzontali</strong> (un condensatore) collegate a un generatore di tensione regolabile.</li>
+<li>Un <strong>nebulizzatore</strong> che spruzza minuscole goccioline d’olio. Si usava l’olio perché evapora poco.</li>
+<li>Un <strong>foro</strong> nella piastra superiore, da cui le goccioline entrano nel condensatore.</li>
+<li>Una <strong>sorgente di raggi X</strong> che ionizza l’aria: così le goccioline acquistano o perdono elettroni.</li>
+<li>Un <strong>microscopio</strong> con scala graduata, per osservare le goccioline illuminate e misurarne la velocità.</li>
+</ul>
+
+<h2>Procedura e fisica</h2>
+<h3>Fase A: caduta libera (campo spento)</h3>
+<p>La goccia cade sotto l’azione del peso, frenata dall’aria. Raggiunge presto la <strong>velocità limite</strong> v<sub>1</sub>, quando il peso è uguale all’attrito viscoso (legge di Stokes):</p>
+<div class="formula g">F<sub>attrito</sub> = 6π · η · r · v<sub>1</sub></div>
+<p>Dall’uguaglianza con il peso si ricava il <strong>raggio</strong> della goccia, troppo piccolo (circa 1 μm) per essere misurato direttamente:</p>
+<div class="formula g">r = √( 9 · η · v<sub>1</sub> / (2 · ρ · g) )</div>
+<p>Qui η è la viscosità dell’aria e ρ la densità dell’olio.</p>
+
+<h3>Fase B: campo elettrico acceso</h3>
+<p>Si applica una tensione <em>V</em> tra le piastre, con campo E = V/d. Se la goccia è carica, sente la forza qE. Regolando <em>V</em> si può sospenderla ferma (qE = mg) oppure farla salire con velocità limite v<sub>2</sub>. Nel caso della goccia sospesa:</p>
+<div class="formula">q = m · g / E = m · g · d / V</div>
+<p>La massa si ottiene dal raggio: m = (4/3) · π · r<sup>3</sup> · ρ.</p>
+
+<h2>I risultati</h2>
+<p>Millikan misurò la carica di moltissime gocce e notò che erano sempre <strong>multipli interi di uno stesso valore</strong>:</p>
+<div class="formula key">q = n · e &nbsp;(n = 1, 2, 3, …)</div>
+<div class="formula key">e ≈ 1,6 × 10<sup>−19</sup> C</div>
+<p>Il valore accettato oggi è e = 1,602 176 634 × 10<sup>−19</sup> C. È esatto perché dal 2019 definisce il coulomb nel Sistema Internazionale.</p>
+
+<h2>Perché è importante</h2>
+<ul>
+<li>Ha dimostrato che la <strong>carica è quantizzata</strong>.</li>
+<li>Combinando <em>e</em> con il rapporto e/m misurato da J.J. Thomson, ha permesso di calcolare la <strong>massa dell’elettrone</strong>.</li>
+<li>Ha fruttato a Millikan il <strong>Premio Nobel per la Fisica nel 1923</strong>.</li>
+</ul>
+
+<h2>Una curiosità storica</h2>
+<div class="note">Dai suoi quaderni di laboratorio risulta che Millikan scartò alcune misure che non gli sembravano “buone”, pur dichiarando nell’articolo di aver pubblicato tutti i dati. Il caso è citato spesso nei corsi di metodo scientifico come esempio di selezione dei dati. Il risultato finale si è comunque rivelato corretto, con una piccola imprecisione dovuta a un valore errato della viscosità dell’aria.</div>
+
+<h2>Esercizio</h2>
+<p>Una goccia sospesa tra due piastre distanti 1,0 cm, con tensione 500 V, ha massa 8,0 × 10<sup>−16</sup> kg. Quanti elettroni in eccesso ha?</p>
+<details>
+<summary>Mostra la soluzione</summary>
+<p>q = m·g·d / V = (8,0×10<sup>−16</sup> · 9,8 · 0,010) / 500 ≈ 1,57×10<sup>−19</sup> C</p>
+<p>Quindi <strong>n = 1 elettrone</strong>.</p>
+</details>
+</main>
+</body>
+</html>
